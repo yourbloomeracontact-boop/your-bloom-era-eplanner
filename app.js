@@ -175,7 +175,7 @@ function sommaire() {
 function icon(p) {
   const arr = ICONS[p.ch]; if (!arr || !arr.length) return "";
   const idx = CH[p.ch].pages.indexOf(p);
-  return `<img class="corner" src="assets/icons/i${arr[idx % arr.length]}.webp" alt="">`;
+  return `<img class="corner" src="i${arr[idx % arr.length]}.webp" alt="">`;
 }
 function pager(p) {
   const prev = PG[p.i - 1], next = PG[p.i + 1];
@@ -193,7 +193,7 @@ function coverPage(p) {
   } else {
     toc = `<div class="toc">${pages.map(q => `<a href="#/p/${q.id}"><b>${esc(q.label || q.t)}</b></a>`).join("")}</div>`;
   }
-  return `<div class="cover"><p class="part">PARTIE ${c.n}</p><div class="disc"><img src="assets/stickers/${c.img}.webp" alt=""></div><h1>${esc(p.t)}</h1><p class="sub">${esc(p.s)}</p><p class="quote">${esc(p.quote)}</p><span class="pill">écris au clavier ou au stylet, comme tu préfères</span></div>${toc}`;
+  return `<div class="cover"><p class="part">PARTIE ${c.n}</p><div class="disc"><img src="${c.img}.webp" alt=""></div><h1>${esc(p.t)}</h1><p class="sub">${esc(p.s)}</p><p class="quote">${esc(p.quote)}</p><span class="pill">écris au clavier ou au stylet, comme tu préfères</span></div>${toc}`;
 }
 function chapterChips(p) {
   if (p.cover || p.ch === "reflexion") return "";
@@ -212,10 +212,10 @@ function homeView() {
   const nm = g("nom."), jj = Object.keys(S.v).filter(x => /^jeune\.\d+\.j$/.test(x) && S.v[x]).length, go = Object.keys(S.v).filter(x => /^goal\.\d+\.st$/.test(x) && S.v[x] === 0).length;
   const name = gv("profile.name");
   const last = S.last && BY[S.last] ? BY[S.last] : null;
-  return `<div class="hero"><img src="assets/cover.jpg" alt="Couverture Your Bloom Era"><div><p class="run">planner · journal · guide</p><h1>Your Bloom Era</h1><p class="hello">${name ? "Bonjour " + esc(name) + ", " : ""}ton petit coin de douceur.</p>
+  return `<div class="hero"><img src="cover.jpg" alt="Couverture Your Bloom Era"><div><p class="run">planner · journal · guide</p><h1>Your Bloom Era</h1><p class="hello">${name ? "Bonjour " + esc(name) + ", " : ""}ton petit coin de douceur.</p>
     ${last ? `<a class="btn solid" href="#/p/${last.id}">Reprendre : ${esc(last.label || last.t)}</a> ` : `<a class="btn solid" href="#/p/garde">Commencer</a> `}<a class="btn" href="#/p/sommaire">Chercher une page</a></div></div>
     <div class="stats"><span><b>${nm}</b>/ 99 noms appris</span><span><b>${jj}</b>/ 30 jours jeûnés</span><span><b>${go}</b>objectifs réussis</span></div>
-    <div class="tiles">${D.chapters.filter(c => c.img).map(c => `<a class="tile" href="#/p/${c.pages[0].id}"><span class="disc"><img src="assets/stickers/${c.img}.webp" alt=""></span><b>${esc(c.t)}</b></a>`).join("")}</div>
+    <div class="tiles">${D.chapters.filter(c => c.img).map(c => `<a class="tile" href="#/p/${c.pages[0].id}"><span class="disc"><img src="${c.img}.webp" alt=""></span><b>${esc(c.t)}</b></a>`).join("")}</div>
     <div class="toc"><a href="#/p/garde"><b>Bienvenue</b><span class="k">page de garde, mode d'emploi</span></a><a href="#/p/notes"><b>Mes notes</b></a><a href="#/p/mot"><b>Un petit mot pour toi</b></a><a href="#/reglages"><b>Réglages et sauvegarde</b></a></div>`;
 }
 function settingsView() {
@@ -299,7 +299,7 @@ window.addEventListener("hashchange", () => render(false));
 (function init() {
   const o = store.get(); if (o && o.v) S = { v: o.v, ent: o.ent || [], last: o.last || "" };
   document.getElementById("rail").innerHTML = `<a class="brand" href="#/">Your Bloom Era<small>by Mey · e-planner</small></a>` +
-    D.chapters.filter(c => c.img).map(c => `<a class="nav" data-ch="${c.id}" href="#/p/${c.pages[0].id}"><img src="assets/stickers/${c.img}.webp" alt="">${esc(c.t)}</a>`).join("") +
+    D.chapters.filter(c => c.img).map(c => `<a class="nav" data-ch="${c.id}" href="#/p/${c.pages[0].id}"><img src="${c.img}.webp" alt="">${esc(c.t)}</a>`).join("") +
     `<div class="sep"></div><a class="nav" data-ch="notes" href="#/p/notes"><span class="dot">✎</span>Mes notes</a><a class="nav" data-ch="fin" href="#/p/sommaire"><span class="dot">☰</span>Sommaire</a><a class="nav" data-ch="intro" href="#/p/garde"><span class="dot">✿</span>Bienvenue</a><a class="nav" data-ch="set" href="#/reglages"><span class="dot">⚙</span>Réglages</a>`;
   storageOK = store.set(S);
   const el = document.getElementById("save"); el.textContent = storageOK ? "Enregistré sur cet appareil" : "Impossible d'enregistrer (navigation privée ?)"; el.classList.toggle("warn", !storageOK);

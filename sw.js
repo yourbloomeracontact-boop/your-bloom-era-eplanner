@@ -1,6 +1,6 @@
 /* Service worker : permet d'utiliser l'e-planner sans internet une fois ouvert une première fois. */
 const VERSION = "bloom-v1";
-const CORE = ["./", "index.html", "css/styles.css", "js/app.js", "js/data.js", "js/ar.js", "manifest.webmanifest", "assets/cover.jpg"];
+const CORE = ["./", "index.html", "styles.css", "app.js", "data.js", "ar.js", "manifest.webmanifest", "cover.jpg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
